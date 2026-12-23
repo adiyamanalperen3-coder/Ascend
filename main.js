@@ -65,7 +65,9 @@
     document.querySelector("#roster").innerHTML = (content.players || []).map((player, index) => `
       <article class="player-card">
         <div class="player-topline"><span>ASC / ${escapeHtml(player.number || String(index + 1).padStart(2, "0"))}</span><span>${escapeHtml(player.tag || "PLAYER")}</span></div>
-        <div class="player-art"><span class="player-initial">${escapeHtml((player.name || "?").trim().charAt(0).toUpperCase())}</span><span class="player-cross">+</span></div>
+        <div class="player-art${player.image ? " player-art-photo" : ""}"${player.image ? ` style="--player-photo:url('${escapeHtml(player.image)}')"` : ""}>
+          ${player.image ? "" : `<span class="player-initial">${escapeHtml((player.name || "?").trim().charAt(0).toUpperCase())}</span>`}<span class="player-cross">+</span>
+        </div>
         <div class="player-details">
           <h3>${escapeHtml(player.name)}</h3><p>${escapeHtml(player.role)}</p>
           <div class="player-stats">

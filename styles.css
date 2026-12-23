@@ -21,8 +21,8 @@ button, input, textarea { font: inherit; }
 .section-shell { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
 .site-header { height: 82px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(32px, calc((100% - 1280px) / 2)); border-bottom: 1px solid var(--line); background: rgba(7, 20, 21, .88); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
-.brand-mark { width: 38px; height: 38px; display: grid; place-items: center; position: relative; background: var(--teal); color: var(--bg); clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%); font: 800 25px/1 var(--font-display); }
-.brand-mark span { position: absolute; right: 3px; top: 1px; font: 700 12px/1 var(--font-body); }
+.brand-mark { width: 38px; height: 38px; display: grid; place-items: center; position: relative; background: url("assets/ascend-logo.png") center/cover no-repeat; color: transparent; clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 100%, 0 100%); font: 800 25px/1 var(--font-display); }
+.brand-mark span { display: none; }
 .brand-name { font: 800 17px/1 var(--font-display); letter-spacing: 1.2px; }
 .brand-name b { color: var(--teal); font-weight: 600; }
 .main-nav { display: flex; gap: 32px; }
@@ -57,9 +57,8 @@ h1, h2, h3, p { margin-top: 0; }
 .art-ring-one { transform: scaleY(.67) rotate(-32deg); }
 .art-ring-two { width: 53%; transform: scaleY(.67) rotate(32deg); }
 .art-glow { position: absolute; width: 42%; aspect-ratio: 1; border-radius: 50%; background: rgba(64, 224, 194, .15); filter: blur(54px); }
-.art-emblem { width: 47%; aspect-ratio: 1; display: grid; place-items: center; position: relative; background: linear-gradient(150deg, #49f1d1, #13a88f); color: #09201e; clip-path: polygon(50% 0, 89% 21%, 89% 72%, 50% 100%, 11% 72%, 11% 21%); filter: drop-shadow(0 20px 40px rgba(21, 220, 188, .18)); }
-.art-emblem span { font: 900 clamp(100px, 16vw, 188px)/.8 var(--font-display); transform: skew(-7deg); }
-.art-emblem i { position: absolute; right: 18%; top: 17%; font: normal 32px/1 var(--font-body); }
+.art-emblem { width: 47%; aspect-ratio: 1; display: grid; place-items: center; position: relative; background: url("assets/ascend-logo.png") center/contain no-repeat; color: transparent; clip-path: polygon(50% 0, 89% 21%, 89% 72%, 50% 100%, 11% 72%, 11% 21%); filter: drop-shadow(0 20px 40px rgba(21, 220, 188, .18)); }
+.art-emblem span, .art-emblem i { display: none; }
 .art-index, .art-caption, .art-crosshair { position: absolute; color: var(--teal); font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
 .art-index { top: 20px; left: 22px; }
 .art-caption { bottom: 18px; left: 22px; color: var(--muted); font-size: 8px; line-height: 1.8; }
@@ -86,6 +85,7 @@ h1, h2, h3, p { margin-top: 0; }
 .player-art::before { content: ""; position: absolute; width: 104px; height: 104px; border: 1px solid rgba(64, 224, 194, .24); border-radius: 50%; }
 .player-art::after { content: ""; position: absolute; width: 72px; height: 72px; border: 1px solid rgba(64, 224, 194, .14); border-radius: 50%; }
 .player-initial { z-index: 1; color: rgba(64, 224, 194, .72); font: 800 84px/.8 var(--font-display); }
+.player-art-photo { background: var(--player-photo) center/cover no-repeat, linear-gradient(180deg, #102324, #0a1819); }
 .player-cross { position: absolute; top: 17px; right: 14px; color: var(--teal); font-size: 14px; }
 .player-details { padding: 14px 12px 17px; border-top: 1px solid var(--line); }
 .player-details h3 { overflow: hidden; margin: 0; font: 700 23px/1 var(--font-display); text-overflow: ellipsis; white-space: nowrap; }
@@ -122,11 +122,11 @@ h1, h2, h3, p { margin-top: 0; }
 .tournament-result b { font-size: 15px; }
 .about-section { overflow: hidden; border-block: 1px solid rgba(64, 224, 194, .19); background: radial-gradient(ellipse at 13% 60%, rgba(27, 167, 144, .17), transparent 38%), linear-gradient(110deg, #0b1c1d, #0e2525); }
 .about-inner { min-height: 345px; display: grid; grid-template-columns: .7fr 1.7fr .5fr; align-items: center; gap: 25px; position: relative; }
-.about-mark { width: 190px; height: 190px; display: grid; place-items: center; position: relative; color: rgba(64, 224, 194, .11); border: 1px solid rgba(64, 224, 194, .17); transform: rotate(30deg); }
+.about-mark { width: 190px; height: 190px; display: grid; place-items: center; position: relative; color: transparent; border: 1px solid rgba(64, 224, 194, .17); background: url("assets/ascend-logo.png") center/contain no-repeat; transform: rotate(30deg); }
 .about-mark::before, .about-mark::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(64, 224, 194, .12); }
 .about-mark::after { inset: 29px; transform: rotate(30deg); }
-.about-mark span { font: 900 155px/.8 var(--font-display); transform: rotate(-30deg) skew(-7deg); }
-.about-mark i { position: absolute; top: 27px; right: 27px; color: var(--teal); font: normal 21px/1 var(--font-body); transform: rotate(-30deg); }
+.about-mark span { display: none; }
+.about-mark i { display: none; }
 .about-copy .eyebrow { margin-bottom: 12px; }
 .about-copy h2 { font-size: 56px; }
 .about-copy > p:not(.eyebrow) { max-width: 490px; margin: 15px 0 18px; color: var(--muted); font-size: 11px; line-height: 1.9; }

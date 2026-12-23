@@ -37,7 +37,7 @@ values (
       {"label":"BİRLİKTE YÜKSELİŞ","value":"2024"}
     ],
     "players": [
-      {"name":"Oyuncu 01","role":"Takım kaptanı","number":"01","tag":"IGL","kills":"—","kd":"—","mvp":"—"},
+      {"name":"Xhall","role":"Takım kaptanı","number":"01","tag":"IGL","kills":"—","kd":"—","mvp":"—","image":"assets/ascend-logo.png"},
       {"name":"Oyuncu 02","role":"Keskin nişancı","number":"07","tag":"AWPer","kills":"—","kd":"—","mvp":"—"},
       {"name":"Oyuncu 03","role":"Hücum oyuncusu","number":"11","tag":"Entry","kills":"—","kd":"—","mvp":"—"},
       {"name":"Oyuncu 04","role":"Destek oyuncusu","number":"21","tag":"Support","kills":"—","kd":"—","mvp":"—"},
