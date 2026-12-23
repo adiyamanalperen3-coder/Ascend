@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071415">
+    <title>Yönetici paneli — Ascend Esports</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="data.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <header class="site-header admin-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">A<span>↗</span></span>
+        <span class="brand-name">ASCEND <b>ESPORTS</b></span>
+      </a>
+      <a class="text-link" href="index.html">← Siteye dön</a>
+    </header>
+    <main class="admin-main">
+      <section class="admin-intro">
+        <p class="eyebrow">ASCEND ESPORTS / YÖNETİM</p>
+        <h1>İÇERİĞİ <span>YÖNET.</span></h1>
+        <p>Takım bilgilerini, oyuncuları, maçları ve turnuvaları buradan güncelle.</p>
+      </section>
+      <div id="admin-message" class="admin-message" role="status" hidden></div>
+      <section id="setup-help" class="setup-help" hidden>
+        <strong>Yönetim panelini etkinleştirin</strong>
+        <p>Supabase projesi ve yönetici hesabı henüz ayarlanmamış. Güvenli kurulum adımları için README dosyasına bakın. Bu adım tamamlanana kadar bilgiler değiştirilemez.</p>
+      </section>
+      <section id="login-card" class="admin-card login-card">
+        <h2>YÖNETİCİ GİRİŞİ</h2>
+        <p>Yalnızca tanımlı Ascend yöneticisi erişebilir.</p>
+        <form id="login-form">
+          <label for="email">E-posta</label>
+          <input id="email" name="email" type="email" autocomplete="username" required>
+          <label for="password">Şifre</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-primary" type="submit">Giriş yap <span>→</span></button>
+        </form>
+      </section>
+      <section id="editor-card" class="admin-card editor-card" hidden>
+        <div class="editor-heading">
+          <div><h2>İÇERİK DÜZENLE</h2><p>JSON alanlarında değişiklik yaptıktan sonra kaydet.</p></div>
+          <button class="button button-quiet" id="logout-button" type="button">Çıkış yap</button>
+        </div>
+        <form id="content-form">
+          <label for="description">Ana sayfa tanıtımı</label>
+          <textarea id="description" rows="3" required></textarea>
+          <label for="about">Hakkımızda</label>
+          <textarea id="about" rows="4" required></textarea>
+          <label for="stats">İstatistikler <span>JSON listesi</span></label>
+          <textarea id="stats" class="json-input" rows="8" spellcheck="false" required></textarea>
+          <label for="players">Oyuncular <span>JSON listesi</span></label>
+          <textarea id="players" class="json-input" rows="14" spellcheck="false" required></textarea>
+          <label for="matches">Maç kayıtları <span>JSON listesi</span></label>
+          <textarea id="matches" class="json-input" rows="14" spellcheck="false" required></textarea>
+          <label for="tournaments">Turnuvalar <span>JSON listesi</span></label>
+          <textarea id="tournaments" class="json-input" rows="14" spellcheck="false" required></textarea>
+          <label for="socials">Sosyal bağlantılar <span>tam bağlantı veya boş metin</span></label>
+          <textarea id="socials" class="json-input" rows="7" spellcheck="false" required></textarea>
+          <button class="button button-primary save-button" type="submit">Değişiklikleri kaydet <span>↗</span></button>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer section-shell admin-footer">
+      <span class="copyright">© <span id="year"></span> ASCEND ESPORTS</span>
+      <a href="index.html">Ana sayfa ↗</a>
+    </footer>
+  </body>
+</html>
