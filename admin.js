@@ -6,6 +6,8 @@
   const editorCard = document.querySelector("#editor-card");
   const form = document.querySelector("#content-form");
   const loginForm = document.querySelector("#login-form");
+  const playerEditor = document.querySelector("#player-editor-list");
+  let players = [];
   let token = sessionStorage.getItem(storageKey);
 
   document.querySelector("#year").textContent = new Date().getFullYear();
@@ -63,10 +65,57 @@
   function fillEditor(content) {
     document.querySelector("#description").value = content.description || "";
     document.querySelector("#about").value = content.about || "";
-    ["stats", "players", "matches", "tournaments", "socials"].forEach((key) => {
+    players = Array.isArray(content.players) ? content.players.map((player) => ({ ...player })) : [];
+    renderPlayers();
+    ["stats", "matches", "tournaments", "socials"].forEach((key) => {
       document.querySelector(`#${key}`).value = JSON.stringify(content[key] || (key === "socials" ? {} : []), null, 2);
     });
   }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+  }
+
+  function renderPlayers() {
+    playerEditor.innerHTML = players.map((player, index) => `
+      <fieldset class="player-editor-card" data-player-index="${index}">
+        <legend>Oyuncu ${index + 1}</legend>
+        <button class="remove-player-button" type="button" data-remove-player="${index}" aria-label="${escapeHtml(player.name || `Oyuncu ${index + 1}`)} oyuncusunu sil">Sil</button>
+        <div class="player-editor-fields">
+          <label>Oyuncu adı<input data-player-field="name" value="${escapeHtml(player.name)}" placeholder="Örn. Xhall" required></label>
+          <label>Rol<input data-player-field="role" value="${escapeHtml(player.role)}" placeholder="Örn. Takım kaptanı"></label>
+          <label>Oyun içi rol<input data-player-field="tag" value="${escapeHtml(player.tag)}" placeholder="Örn. IGL"></label>
+          <label>Forma numarası<input data-player-field="number" value="${escapeHtml(player.number)}" placeholder="Örn. 01"></label>
+          <label>Kill<input data-player-field="kills" value="${escapeHtml(player.kills)}" placeholder="—"></label>
+          <label>K/D<input data-player-field="kd" value="${escapeHtml(player.kd)}" placeholder="—"></label>
+          <label>MVP<input data-player-field="mvp" value="${escapeHtml(player.mvp)}" placeholder="—"></label>
+          <label class="player-image-field">Fotoğraf bağlantısı<input data-player-field="image" type="url" value="${escapeHtml(player.image)}" placeholder="https://..."></label>
+        </div>
+      </fieldset>`).join("");
+  }
+
+  document.querySelector("#add-player-button").addEventListener("click", () => {
+    players.push({ name: "", role: "", tag: "", number: "", kills: "", kd: "", mvp: "", image: "" });
+    renderPlayers();
+    playerEditor.querySelector(`[data-player-index="${players.length - 1}"] input[data-player-field="name"]`).focus();
+  });
+
+  playerEditor.addEventListener("input", (event) => {
+    const input = event.target.closest("[data-player-field]");
+    if (!input) return;
+    const card = input.closest("[data-player-index]");
+    const index = Number(card.dataset.playerIndex);
+    players[index][input.dataset.playerField] = input.value;
+  });
+
+  playerEditor.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-remove-player]");
+    if (!button) return;
+    players.splice(Number(button.dataset.removePlayer), 1);
+    renderPlayers();
+  });
 
   async function validateSession() {
     if (!token || !configured()) {
@@ -134,7 +183,7 @@
         description: document.querySelector("#description").value.trim(),
         about: document.querySelector("#about").value.trim()
       };
-      for (const key of ["stats", "players", "matches", "tournaments", "socials"]) {
+      for (const key of ["stats", "matches", "tournaments", "socials"]) {
         nextContent[key] = JSON.parse(document.querySelector(`#${key}`).value);
         if (key === "socials" && (Array.isArray(nextContent[key]) || typeof nextContent[key] !== "object" || nextContent[key] === null)) {
           throw new Error("Sosyal bağlantılar alanı bir JSON nesnesi olmalı.");
@@ -142,6 +191,10 @@
         if (key !== "socials" && !Array.isArray(nextContent[key])) {
           throw new Error(`${key} alanı bir JSON listesi olmalı.`);
         }
+      }
+      nextContent.players = players;
+      if (players.some((player) => !player.name.trim())) {
+        throw new Error("Her oyuncu için oyuncu adı alanını doldurun.");
       }
 
       const response = await fetch(apiUrl("/rest/v1/site_content?id=eq.1"), {

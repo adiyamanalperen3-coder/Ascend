@@ -42,7 +42,7 @@
       </section>
       <section id="editor-card" class="admin-card editor-card" hidden>
         <div class="editor-heading">
-          <div><h2>İÇERİK DÜZENLE</h2><p>JSON alanlarında değişiklik yaptıktan sonra kaydet.</p></div>
+          <div><h2>İÇERİK DÜZENLE</h2><p>Oyuncuları aşağıdaki kolay formdan ekle veya düzenle.</p></div>
           <button class="button button-quiet" id="logout-button" type="button">Çıkış yap</button>
         </div>
         <form id="content-form">
@@ -52,8 +52,11 @@
           <textarea id="about" rows="4" required></textarea>
           <label for="stats">İstatistikler <span>JSON listesi</span></label>
           <textarea id="stats" class="json-input" rows="8" spellcheck="false" required></textarea>
-          <label for="players">Oyuncular <span>JSON listesi</span></label>
-          <textarea id="players" class="json-input" rows="14" spellcheck="false" required></textarea>
+          <div class="player-editor-heading">
+            <div><label>Oyuncu kadrosu</label><p>Bilgileri kutulara yaz; fotoğraf için doğrudan görsel bağlantısı ekleyebilirsin.</p></div>
+            <button class="button button-outline add-player-button" id="add-player-button" type="button">+ Oyuncu ekle</button>
+          </div>
+          <div id="player-editor-list" class="player-editor-list"></div>
           <label for="matches">Maç kayıtları <span>JSON listesi</span></label>
           <textarea id="matches" class="json-input" rows="14" spellcheck="false" required></textarea>
           <label for="tournaments">Turnuvalar <span>JSON listesi</span></label>

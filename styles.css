@@ -157,6 +157,18 @@ h1, h2, h3, p { margin-top: 0; }
 .message-error { border-color: var(--red); background: rgba(255, 130, 110, .08); color: #ffd0d0; }
 .message-warning { border-color: #e8bd67; background: rgba(232, 189, 103, .08); color: #ecd49e; }
 .editor-heading { display: flex; justify-content: space-between; align-items: start; gap: 14px; }
+.player-editor-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; padding-top: 17px; border-top: 1px solid var(--line); }
+.player-editor-heading > div > label { display: block; margin: 0; color: var(--text); font-size: 12px; }
+.player-editor-heading p { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.add-player-button { min-height: 37px; flex: 0 0 auto; gap: 8px; padding-inline: 12px; font-size: 8px; }
+.player-editor-list { display: grid; gap: 12px; }
+.player-editor-card { min-width: 0; position: relative; margin: 0; padding: 14px; border: 1px solid var(--line); background: rgba(8, 19, 17, .55); }
+.player-editor-card legend { padding-inline: 5px; color: var(--teal); font: 700 20px/1 var(--display); }
+.remove-player-button { position: absolute; top: 9px; right: 12px; padding: 6px 9px; border: 1px solid rgba(255, 130, 110, .4); background: transparent; color: var(--red); font-size: 9px; cursor: pointer; }
+.player-editor-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.player-editor-fields label { min-width: 0; margin: 0; color: var(--muted); font-size: 9px; }
+.player-editor-fields input { margin-top: 5px; }
+.player-image-field { grid-column: span 2; }
 .button-quiet { min-height: 34px; padding: 0 11px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 8px; }
 .save-button { position: sticky; bottom: 16px; box-shadow: 0 8px 25px rgba(0, 0, 0, .35); }
 .admin-footer { border-top: 1px solid var(--line); }
@@ -229,4 +241,7 @@ h1, h2, h3, p { margin-top: 0; }
   .admin-main { width: calc(100% - 32px); margin: 40px auto 65px; }
   .admin-card, .setup-help { padding: 19px; }
   .editor-heading { flex-direction: column; }
+  .player-editor-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .player-image-field { grid-column: 1 / -1; }
+  .player-editor-heading { align-items: start; flex-direction: column; }
 }
