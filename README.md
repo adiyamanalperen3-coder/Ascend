@@ -20,7 +20,7 @@ Ardından `http://localhost:8000` adresini açın. Supabase ayarlanana kadar say
 4. `config.js` içindeki `supabaseUrl`, `supabaseAnonKey` ve `adminUserId` değerlerini doldurun. İstemci anahtarı tarayıcıda görünür; güvenlik, veritabanı RLS politikasına dayanır.
 5. `index.html` sayfasını açın. Giriş ve içerik düzenleme ekranı `admin.html` adresindedir.
 
-Yönetim ekranındaki listeler JSON biçimindedir. Oyuncu, maç veya turnuva alanını düzenlerken liste biçimini koruyun; geçersiz JSON kaydedilmez. Oyuncu kayıtlarında `kills`, `kd` ve `mvp` alanları istatistikleri gösterir. `matches` kayıtlarında galibiyet için `"result": "win"`, mağlubiyet için `"result": "loss"` kullanın.
+Yönetim panelinde oyuncu, istatistik, maç ve turnuvaları form alanlarından ekleyip düzenleyebilir veya silebilirsiniz. Oyuncular için kill, K/D ve MVP alanları ile isteğe bağlı fotoğraf bağlantısı bulunur. Maç sonucunu listeden galibiyet veya mağlubiyet olarak seçin; sosyal medya bağlantılarını da ayrı alanlardan girin.
 
 ## Yayına alma
 

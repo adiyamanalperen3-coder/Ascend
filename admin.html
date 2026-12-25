@@ -50,19 +50,43 @@
           <textarea id="description" rows="3" required></textarea>
           <label for="about">Hakkımızda</label>
           <textarea id="about" rows="4" required></textarea>
-          <label for="stats">İstatistikler <span>JSON listesi</span></label>
-          <textarea id="stats" class="json-input" rows="8" spellcheck="false" required></textarea>
+          <section class="collection-editor">
+            <div class="player-editor-heading">
+              <div><label>Takım istatistikleri</label><p>Ana sayfada görünen sayı ve başlıkları düzenle.</p></div>
+              <button class="button button-outline add-player-button" id="add-stat-button" type="button">+ İstatistik ekle</button>
+            </div>
+            <div id="stats-editor-list" class="player-editor-list"></div>
+          </section>
           <div class="player-editor-heading">
             <div><label>Oyuncu kadrosu</label><p>Bilgileri kutulara yaz; fotoğraf için doğrudan görsel bağlantısı ekleyebilirsin.</p></div>
             <button class="button button-outline add-player-button" id="add-player-button" type="button">+ Oyuncu ekle</button>
           </div>
           <div id="player-editor-list" class="player-editor-list"></div>
-          <label for="matches">Maç kayıtları <span>JSON listesi</span></label>
-          <textarea id="matches" class="json-input" rows="14" spellcheck="false" required></textarea>
-          <label for="tournaments">Turnuvalar <span>JSON listesi</span></label>
-          <textarea id="tournaments" class="json-input" rows="14" spellcheck="false" required></textarea>
-          <label for="socials">Sosyal bağlantılar <span>tam bağlantı veya boş metin</span></label>
-          <textarea id="socials" class="json-input" rows="7" spellcheck="false" required></textarea>
+          <section class="collection-editor">
+            <div class="player-editor-heading">
+              <div><label>Maç kayıtları</label><p>Karşılaşma sonucu, rakip ve haritayı ekle veya düzenle.</p></div>
+              <button class="button button-outline add-player-button" id="add-match-button" type="button">+ Maç ekle</button>
+            </div>
+            <div id="matches-editor-list" class="player-editor-list"></div>
+          </section>
+          <section class="collection-editor">
+            <div class="player-editor-heading">
+              <div><label>Turnuvalar</label><p>Katıldığınız turnuvaları ve sonuçları göster.</p></div>
+              <button class="button button-outline add-player-button" id="add-tournament-button" type="button">+ Turnuva ekle</button>
+            </div>
+            <div id="tournaments-editor-list" class="player-editor-list"></div>
+          </section>
+          <section class="collection-editor">
+            <div class="player-editor-heading">
+              <div><label>Sosyal medya bağlantıları</label><p>Kullanmıyorsan ilgili alanı boş bırak.</p></div>
+            </div>
+            <div class="social-editor-fields">
+              <label>Instagram<input id="social-instagram" type="url" placeholder="https://instagram.com/..."></label>
+              <label>Discord davet bağlantısı<input id="social-discord" type="url" placeholder="https://discord.gg/..."></label>
+              <label>YouTube<input id="social-youtube" type="url" placeholder="https://youtube.com/..."></label>
+              <label>TikTok<input id="social-tiktok" type="url" placeholder="https://tiktok.com/@..."></label>
+            </div>
+          </section>
           <button class="button button-primary save-button" type="submit">Değişiklikleri kaydet <span>↗</span></button>
         </form>
       </section>

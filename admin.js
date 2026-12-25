@@ -7,7 +7,38 @@
   const form = document.querySelector("#content-form");
   const loginForm = document.querySelector("#login-form");
   const playerEditor = document.querySelector("#player-editor-list");
+  const collections = {
+    stats: {
+      root: document.querySelector("#stats-editor-list"),
+      fields: [{ key: "value", label: "Değer", placeholder: "05" }, { key: "label", label: "Başlık", placeholder: "KADRO OYUNCUSU" }],
+      create: () => ({ value: "", label: "" })
+    },
+    matches: {
+      root: document.querySelector("#matches-editor-list"),
+      fields: [
+        { key: "date", label: "Tarih", type: "date" },
+        { key: "event", label: "Etkinlik", placeholder: "Hazırlık maçı" },
+        { key: "opponent", label: "Rakip", placeholder: "Rakip takım" },
+        { key: "score", label: "Skor", placeholder: "13 : 9" },
+        { key: "result", label: "Sonuç", type: "select", options: [{ value: "win", label: "Galibiyet" }, { value: "loss", label: "Mağlubiyet" }] },
+        { key: "map", label: "Harita", placeholder: "Sandstone" }
+      ],
+      create: () => ({ date: "", event: "", opponent: "", score: "", result: "win", map: "" })
+    },
+    tournaments: {
+      root: document.querySelector("#tournaments-editor-list"),
+      fields: [
+        { key: "name", label: "Turnuva adı", placeholder: "Turnuva adı" },
+        { key: "year", label: "Yıl", placeholder: "2026" },
+        { key: "result", label: "Sonuç", placeholder: "Katılım" },
+        { key: "detail", label: "Açıklama", placeholder: "Turnuva hakkında kısa bilgi" }
+      ],
+      create: () => ({ name: "", year: String(new Date().getFullYear()), result: "", detail: "" })
+    }
+  };
   let players = [];
+  let contentCollections = { stats: [], matches: [], tournaments: [] };
+  let socials = {};
   let token = sessionStorage.getItem(storageKey);
 
   document.querySelector("#year").textContent = new Date().getFullYear();
@@ -67,9 +98,14 @@
     document.querySelector("#about").value = content.about || "";
     players = Array.isArray(content.players) ? content.players.map((player) => ({ ...player })) : [];
     renderPlayers();
-    ["stats", "matches", "tournaments", "socials"].forEach((key) => {
-      document.querySelector(`#${key}`).value = JSON.stringify(content[key] || (key === "socials" ? {} : []), null, 2);
+    Object.keys(collections).forEach((key) => {
+      contentCollections[key] = Array.isArray(content[key]) ? content[key].map((item) => ({ ...item })) : [];
+      renderCollection(key);
     });
+    socials = content.socials || {};
+    for (const name of ["instagram", "discord", "youtube", "tiktok"]) {
+      document.querySelector(`#social-${name}`).value = socials[name] || "";
+    }
   }
 
   function escapeHtml(value) {
@@ -94,6 +130,50 @@
           <label class="player-image-field">Fotoğraf bağlantısı<input data-player-field="image" type="url" value="${escapeHtml(player.image)}" placeholder="https://..."></label>
         </div>
       </fieldset>`).join("");
+  }
+
+  function renderCollection(name) {
+    const collection = collections[name];
+    collection.root.innerHTML = contentCollections[name].map((item, index) => `
+      <fieldset class="player-editor-card collection-card" data-collection="${name}" data-item-index="${index}">
+        <legend>${name === "stats" ? `İstatistik ${index + 1}` : name === "matches" ? `Maç ${index + 1}` : `Turnuva ${index + 1}`}</legend>
+        <button class="remove-player-button" type="button" data-remove-item="${index}" aria-label="Kaydı sil">Sil</button>
+        <div class="player-editor-fields">
+          ${collection.fields.map((field) => {
+            const value = item[field.key] || "";
+            if (field.type === "select") {
+              return `<label>${field.label}<select data-item-field="${field.key}">${field.options.map((option) => `<option value="${escapeHtml(option.value)}"${value === option.value ? " selected" : ""}>${escapeHtml(option.label)}</option>`).join("")}</select></label>`;
+            }
+            return `<label>${field.label}<input data-item-field="${field.key}" type="${field.type || "text"}" value="${escapeHtml(value)}" placeholder="${escapeHtml(field.placeholder || "")}"></label>`;
+          }).join("")}
+        </div>
+      </fieldset>`).join("");
+  }
+
+  for (const name of Object.keys(collections)) {
+    const collection = collections[name];
+    const buttonId = { stats: "add-stat-button", matches: "add-match-button", tournaments: "add-tournament-button" }[name];
+    document.querySelector(`#${buttonId}`).addEventListener("click", () => {
+      contentCollections[name].push(collection.create());
+      renderCollection(name);
+      collection.root.querySelector(`[data-item-index="${contentCollections[name].length - 1}"] input`)?.focus();
+    });
+    collection.root.addEventListener("input", (event) => updateCollectionValue(name, event));
+    collection.root.addEventListener("change", (event) => updateCollectionValue(name, event));
+    collection.root.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-remove-item]");
+      if (!button) return;
+      contentCollections[name].splice(Number(button.dataset.removeItem), 1);
+      renderCollection(name);
+    });
+  }
+
+  function updateCollectionValue(name, event) {
+    const input = event.target.closest("[data-item-field]");
+    if (!input) return;
+    const card = input.closest("[data-item-index]");
+    const item = contentCollections[name][Number(card.dataset.itemIndex)];
+    item[input.dataset.itemField] = input.value;
   }
 
   document.querySelector("#add-player-button").addEventListener("click", () => {
@@ -183,15 +263,13 @@
         description: document.querySelector("#description").value.trim(),
         about: document.querySelector("#about").value.trim()
       };
-      for (const key of ["stats", "matches", "tournaments", "socials"]) {
-        nextContent[key] = JSON.parse(document.querySelector(`#${key}`).value);
-        if (key === "socials" && (Array.isArray(nextContent[key]) || typeof nextContent[key] !== "object" || nextContent[key] === null)) {
-          throw new Error("Sosyal bağlantılar alanı bir JSON nesnesi olmalı.");
-        }
-        if (key !== "socials" && !Array.isArray(nextContent[key])) {
-          throw new Error(`${key} alanı bir JSON listesi olmalı.`);
-        }
-      }
+      nextContent.stats = contentCollections.stats;
+      nextContent.matches = contentCollections.matches;
+      nextContent.tournaments = contentCollections.tournaments;
+      nextContent.socials = Object.fromEntries(["instagram", "discord", "youtube", "tiktok"].map((name) => [
+        name,
+        document.querySelector(`#social-${name}`).value.trim()
+      ]));
       nextContent.players = players;
       if (players.some((player) => !player.name.trim())) {
         throw new Error("Her oyuncu için oyuncu adı alanını doldurun.");
